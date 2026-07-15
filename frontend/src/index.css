@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-gray-50 text-gray-900;
+}
+
+/* Job description HTML styling */
+.job-description h1,
+.job-description h2,
+.job-description h3,
+.job-description h4 {
+  @apply font-semibold text-gray-800 mt-4 mb-2;
+}
+
+.job-description h1 { @apply text-lg; }
+.job-description h2 { @apply text-base; }
+.job-description h3 { @apply text-sm; }
+
+.job-description ul,
+.job-description ol {
+  @apply list-disc list-inside ml-4 mb-3 text-gray-700;
+}
+
+.job-description ol {
+  @apply list-decimal;
+}
+
+.job-description li {
+  @apply mb-1;
+}
+
+.job-description p {
+  @apply mb-3 text-gray-700;
+}
+
+.job-description a {
+  @apply text-indeed-blue hover:underline;
+}
+
+.job-description strong,
+.job-description b {
+  @apply font-semibold text-gray-800;
+}
+
+.job-description em,
+.job-description i {
+  @apply italic;
+}
+
+.job-description blockquote {
+  @apply border-l-4 border-gray-300 pl-4 italic text-gray-600 my-3;
+}
+
+.job-description code {
+  @apply bg-gray-100 px-1 py-0.5 rounded text-sm font-mono;
+}
+
+.job-description pre {
+  @apply bg-gray-100 p-3 rounded overflow-x-auto mb-3;
+}
+
+.job-description pre code {
+  @apply bg-transparent p-0;
+}
