@@ -12,12 +12,12 @@ const exportRoutes = require('./routes/export');
 const app = express();
 const PORT = process.env.PORT || 4002;
 
-// Allow both local dev and production
+// Allow both local dev and production (set FRONTEND_URL for the production
+// frontend origin in the server's .env)
 const allowedOrigins = [
   process.env.FRONTEND_URL,
   'http://localhost:5173',
   'http://localhost:4002',
-  'https://job-scraper.22.jugaar.ai',
 ].filter(Boolean);
 
 app.use(

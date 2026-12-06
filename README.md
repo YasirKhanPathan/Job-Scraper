@@ -9,9 +9,12 @@
 
 ---
 
-## Live Demo
+## Demo
 
-**https://job-scraper.22.jugaar.ai**
+Run it locally (see [Quick Start](#quick-start) below):
+
+- **Frontend:** http://localhost:5173
+- **Backend API:** http://localhost:4002
 
 ---
 
