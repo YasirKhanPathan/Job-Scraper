@@ -3,7 +3,9 @@ const cheerio = require('cheerio');
 const { retry } = require('./utils');
 
 const INDEED_BASE = 'https://www.indeed.com';
-const PROXY = process.env.PROXY_SERVER || 'socks5://127.0.0.1:40000';
+// No proxy by default (matches README). Set PROXY_SERVER (e.g. a WARP
+// SOCKS5 endpoint) to route Indeed scraping through a proxy.
+const PROXY = process.env.PROXY_SERVER || '';
 
 // Country code to Indeed domain mapping
 const INDEED_DOMAINS = {
@@ -40,11 +42,10 @@ let browserInstance = null;
 
 async function getBrowser() {
   if (browserInstance) return browserInstance;
-  browserInstance = await firefox.launch({
-    headless: true,
-    proxy: { server: PROXY },
-  });
-  console.log('[Indeed] Firefox browser launched via WARP proxy');
+  const launchOpts = { headless: true };
+  if (PROXY) launchOpts.proxy = { server: PROXY };
+  browserInstance = await firefox.launch(launchOpts);
+  console.log('[Indeed] Firefox browser launched' + (PROXY ? ` via ${PROXY}` : ''));
   return browserInstance;
 }
 

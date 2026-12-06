@@ -10,7 +10,9 @@ router.get('/:name', async (req, res) => {
     }
     // Company info is not available from free APIs
     res.json({
-      name: decodeURIComponent(name),
+      // Express already decodes req.params, so decodeURIComponent here would
+      // double-decode and throw on names containing a literal "%" (e.g. "100% Coffee").
+      name,
       rating: null,
       reviewCount: 0,
       headquarters: '',
