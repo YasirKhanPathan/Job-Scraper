@@ -1,15 +1,13 @@
 import { useState, useEffect } from 'react';
+import DOMPurify from 'dompurify';
 import { getJobDetail } from '../api/client';
 
+// Job descriptions come from public APIs and are rendered via
+// dangerouslySetInnerHTML. Use DOMPurify (not a hand-rolled regex) so
+// attribute-based XSS like <img src=x onerror=...> is reliably removed.
 function sanitizeHtml(html) {
   if (!html) return '';
-  return html
-    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
-    .replace(/<iframe\b[^<]*(?:(?!<\/iframe>)<[^<]*)*<\/iframe>/gi, '')
-    .replace(/on\w+="[^"]*"/gi, '')
-    .replace(/on\w+='[^']*'/gi, '')
-    .replace(/javascript:/gi, '')
-    .replace(/data:/gi, '');
+  return DOMPurify.sanitize(html);
 }
 
 export default function JobDetail({ jobKey, onClose, onViewCompany }) {

@@ -9,9 +9,12 @@
 
 ---
 
-## Live Demo
+## Demo
 
-**https://job-scraper.22.jugaar.ai**
+Run it locally (see [Quick Start](#quick-start) below):
+
+- **Frontend:** http://localhost:5173
+- **Backend API:** http://localhost:4002
 
 ---
 
@@ -79,8 +82,12 @@ Create a `.env` file in the `backend/` directory:
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `PORT` | `4002` | Backend server port |
-| `FRONTEND_URL` | `http://localhost:5173` | Frontend URL for CORS |
-| `PROXY_SERVER` | — | SOCKS5 proxy for Indeed (e.g., `socks5://127.0.0.1:40000`) |
+| `FRONTEND_URL` | `http://localhost:5173` | Frontend URL allowed by CORS |
+| `PROXY_SERVER` | — | SOCKS5 proxy for Indeed/Dice browser scraping (e.g., a WARP endpoint). Leave unset to scrape directly |
+| `PROXY_USERNAME` | — | Optional basic-auth username for the proxy |
+| `PROXY_PASSWORD` | — | Optional basic-auth password for the proxy |
+
+A ready-to-edit template is provided at `backend/.env.example` (`cp .env.example .env`).
 
 ---
 

@@ -12,21 +12,25 @@ const exportRoutes = require('./routes/export');
 const app = express();
 const PORT = process.env.PORT || 4002;
 
-// Allow both local dev and production
+// Allow both local dev and production (set FRONTEND_URL for the production
+// frontend origin in the server's .env)
 const allowedOrigins = [
   process.env.FRONTEND_URL,
   'http://localhost:5173',
   'http://localhost:4002',
-  'https://job-scraper.22.jugaar.ai',
 ].filter(Boolean);
 
 app.use(
   cors({
     origin: (origin, callback) => {
+      // Requests without an Origin header (same-origin / non-browser, e.g. curl
+      // or the Vite dev proxy) are always allowed. Cross-origin requests are
+      // only allowed when their Origin is in the configured list.
       if (!origin || allowedOrigins.includes(origin)) {
         callback(null, true);
       } else {
-        callback(null, true); // Allow all in dev
+        // Omit Access-Control-Allow-Origin; the browser blocks the response.
+        callback(null, false);
       }
     },
   })
@@ -75,6 +79,22 @@ app.use('/api/search', searchRoutes);
 app.use('/api/jobs', jobRoutes);
 app.use('/api/company', companyRoutes);
 app.use('/api/export', exportRoutes);
+
+// JSON 404 catch-all for unknown API routes (instead of Express's default HTML).
+app.use('/api', (req, res) => {
+  res.status(404).json({ error: 'Not found' });
+});
+
+// Global error handler (registered last). Keeps responses as JSON and never
+// leaks stack traces or filesystem paths to the client.
+app.use((err, req, res, _next) => {
+  // Malformed JSON body thrown by express.json()
+  if (err.type === 'entity.parse.failed') {
+    return res.status(400).json({ error: 'Invalid JSON body' });
+  }
+  console.error('Unhandled error:', err.message);
+  res.status(500).json({ error: 'Internal server error' });
+});
 
 const server = app.listen(PORT, () => {
   console.log(`Job Scraper backend running on port ${PORT}`);
